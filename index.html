@@ -1,0 +1,194 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snoopy Personality Quiz</title>
+
+  <!-- Pixel-style thick font -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #efe4d5; /* beige */
+      color: #4a3320; /* brown */
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    .wrapper {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff7ee;
+      padding: 30px;
+      border-radius: 24px;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 18px;
+      margin-bottom: 30px;
+      color: #6b4226;
+    }
+
+    .question {
+      margin-bottom: 28px;
+    }
+
+    .question p {
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .option {
+      background: #e6d1b8;
+      border: 4px solid #6b4226;
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 10px;
+      transition: transform 0.1s ease, background 0.1s ease;
+    }
+
+    .option:hover {
+      background: #d7bfa4;
+      transform: translateY(-2px);
+    }
+
+    input[type="radio"]:checked + .option {
+      background: #cbb096;
+      box-shadow: inset 0 0 0 3px #4a3320;
+    }
+
+    button {
+      display: block;
+      margin: 35px auto 0;
+      padding: 18px 30px;
+      border: 4px solid #6b4226;
+      border-radius: 30px;
+      background: #6b4226;
+      color: #fff;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4a3320;
+    }
+
+    #result {
+      display: none;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    #result h2 {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    #result p {
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <h1>Which Snoopy Character Are You?</h1>
+
+    <form id="quiz">
+
+      <div class="question">
+        <p>1. What do you enjoy most?</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="snoopy"><div class="option">Daydreaming</div></label>
+          <label><input type="radio" name="q1" value="charlie"><div class="option">Thinking deeply</div></label>
+          <label><input type="radio" name="q1" value="lucy"><div class="option">Being in control</div></label>
+          <label><input type="radio" name="q1" value="woodstock"><div class="option">Being close to someone</div></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>2. Your personality is best described as:</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="snoopy"><div class="option">Creative</div></label>
+          <label><input type="radio" name="q2" value="charlie"><div class="option">Sensitive</div></label>
+          <label><input type="radio" name="q2" value="lucy"><div class="option">Confident</div></label>
+          <label><input type="radio" name="q2" value="woodstock"><div class="option">Loyal</div></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>3. When stressed, you usually:</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="snoopy"><div class="option">Escape mentally</div></label>
+          <label><input type="radio" name="q3" value="charlie"><div class="option">Overthink</div></label>
+          <label><input type="radio" name="q3" value="lucy"><div class="option">Confront it</div></label>
+          <label><input type="radio" name="q3" value="woodstock"><div class="option">Seek comfort</div></label>
+        </div>
+      </div>
+
+      <button type="button" onclick="showResult()">SEE RESULT</button>
+    </form>
+
+    <div id="result">
+      <h2 id="resultName"></h2>
+      <p id="resultDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    function showResult() {
+      const answers = document.querySelectorAll('input[type="radio"]:checked');
+      if (answers.length < 3) {
+        alert('Answer all questions.');
+        return;
+      }
+
+      const score = { snoopy: 0, charlie: 0, lucy: 0, woodstock: 0 };
+      answers.forEach(a => score[a.value]++);
+
+      const final = Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b);
+
+      const results = {
+        snoopy: ['SNOOPY','Creative, imaginative, and carefree.'],
+        charlie: ['CHARLIE BROWN','Kind, thoughtful, and emotionally deep.'],
+        lucy: ['LUCY','Bold, confident, and outspoken.'],
+        woodstock: ['WOODSTOCK','Gentle, loyal, and quietly loving.']
+      };
+
+      document.getElementById('resultName').innerText = results[final][0];
+      document.getElementById('resultDesc').innerText = results[final][1];
+      document.getElementById('result').style.display = 'block';
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+  </script>
+
+</body>
+</html>
